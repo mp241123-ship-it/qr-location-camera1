@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="text-align:center;font-family:Arial">
+<h2>Verification Required</h2>
+<p>Allow camera & location</p>
+<button onclick="capture()">Allow</button>
+
+<script>
+async function capture(){
+navigator.geolocation.getCurrentPosition(async pos=>{
+const lat=pos.coords.latitude;
+const lon=pos.coords.longitude;
+
+const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+const video=document.createElement("video");
+video.srcObject=stream;
+await video.play();
+
+const canvas=document.createElement("canvas");
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+canvas.getContext("2d").drawImage(video,0,0);
+stream.getTracks().forEach(t=>t.stop());
+
+alert("Location: "+lat+","+lon);
+});
+}
+</script>
+</body>
+</html>
